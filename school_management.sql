@@ -1,0 +1,197 @@
+/*M!999999\- enable the sandbox mode */ 
+-- MariaDB dump 10.19-11.8.3-MariaDB, for debian-linux-gnu (x86_64)
+--
+-- Host: localhost    Database: CS_IT
+-- ------------------------------------------------------
+-- Server version	11.8.3-MariaDB-0+deb13u1 from Debian
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
+
+--
+-- Table structure for table `COURSES`
+--
+
+DROP TABLE IF EXISTS `COURSES`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `COURSES` (
+  `COURSE_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `COURSE_NAME` varchar(100) NOT NULL,
+  `DESCRIPTION` text DEFAULT NULL,
+  PRIMARY KEY (`COURSE_ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `COURSES`
+--
+
+LOCK TABLES `COURSES` WRITE;
+/*!40000 ALTER TABLE `COURSES` DISABLE KEYS */;
+set autocommit=0;
+INSERT INTO `COURSES` VALUES
+(1,'MATHEMATICS','ALL MATH COURSES INCLUDING ALGEBRA AND GEOMETRY'),
+(2,'PHYSICS','PHYSICS COURSE INCLUDING MECHANICS AND OPTICS'),
+(3,'CHEMISTRY','CHEMISTRY COURSE INCLUDING INORGANIC AND ORGANIC CHEMISTRY');
+/*!40000 ALTER TABLE `COURSES` ENABLE KEYS */;
+UNLOCK TABLES;
+commit;
+
+--
+-- Table structure for table `ENROLLMENTS`
+--
+
+DROP TABLE IF EXISTS `ENROLLMENTS`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ENROLLMENTS` (
+  `ENROLLMENT_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `STUDENT_ID` int(11) NOT NULL,
+  `COURSE_ID` int(11) NOT NULL,
+  `ENROLLMENT_DATE` date DEFAULT curdate(),
+  PRIMARY KEY (`ENROLLMENT_ID`),
+  UNIQUE KEY `STUDENT_ID` (`STUDENT_ID`,`COURSE_ID`),
+  KEY `COURSE_ID` (`COURSE_ID`),
+  CONSTRAINT `ENROLLMENTS_ibfk_1` FOREIGN KEY (`STUDENT_ID`) REFERENCES `STUDENTS` (`STUDENT_ID`) ON DELETE CASCADE,
+  CONSTRAINT `ENROLLMENTS_ibfk_2` FOREIGN KEY (`COURSE_ID`) REFERENCES `COURSES` (`COURSE_ID`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ENROLLMENTS`
+--
+
+LOCK TABLES `ENROLLMENTS` WRITE;
+/*!40000 ALTER TABLE `ENROLLMENTS` DISABLE KEYS */;
+set autocommit=0;
+INSERT INTO `ENROLLMENTS` VALUES
+(1,1,1,'2026-02-19'),
+(2,1,2,'2026-02-19'),
+(3,2,1,'2026-02-19'),
+(4,2,3,'2026-02-19'),
+(5,3,2,'2026-02-19'),
+(6,3,3,'2026-02-19');
+/*!40000 ALTER TABLE `ENROLLMENTS` ENABLE KEYS */;
+UNLOCK TABLES;
+commit;
+
+--
+-- Table structure for table `STUDENTS`
+--
+
+DROP TABLE IF EXISTS `STUDENTS`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `STUDENTS` (
+  `STUDENT_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `FIRST_NAME` varchar(50) NOT NULL,
+  `LAST_NAME` varchar(50) NOT NULL,
+  `EMAIL` varchar(50) DEFAULT NULL,
+  `DOB` date DEFAULT NULL,
+  PRIMARY KEY (`STUDENT_ID`),
+  UNIQUE KEY `EMAIL` (`EMAIL`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `STUDENTS`
+--
+
+LOCK TABLES `STUDENTS` WRITE;
+/*!40000 ALTER TABLE `STUDENTS` DISABLE KEYS */;
+set autocommit=0;
+INSERT INTO `STUDENTS` VALUES
+(1,'ALICE','MWANGI','ALICE@EXAMPLE.COM','2008-05-12'),
+(2,'BRIAN','OTIENO','BRIAN@EXAMPLE.COM','2007-09-21'),
+(3,'CAROL','KIMANI','CAROL@EXAMPLE.COM','2008-11-03');
+/*!40000 ALTER TABLE `STUDENTS` ENABLE KEYS */;
+UNLOCK TABLES;
+commit;
+
+--
+-- Temporary table structure for view `STUDENT_COURSES_UNITS`
+--
+
+DROP TABLE IF EXISTS `STUDENT_COURSES_UNITS`;
+/*!50001 DROP VIEW IF EXISTS `STUDENT_COURSES_UNITS`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `STUDENT_COURSES_UNITS` AS SELECT
+ 1 AS `FIRST_NAME`,
+  1 AS `LAST_NAME`,
+  1 AS `COURSES_AND_UNITS` */;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Table structure for table `UNITS`
+--
+
+DROP TABLE IF EXISTS `UNITS`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `UNITS` (
+  `UNIT_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `UNIT_NAME` varchar(100) NOT NULL,
+  `COURSE_ID` int(11) NOT NULL,
+  `DESCRIPTION` text DEFAULT NULL,
+  PRIMARY KEY (`UNIT_ID`),
+  KEY `COURSE_ID` (`COURSE_ID`),
+  CONSTRAINT `UNITS_ibfk_1` FOREIGN KEY (`COURSE_ID`) REFERENCES `COURSES` (`COURSE_ID`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `UNITS`
+--
+
+LOCK TABLES `UNITS` WRITE;
+/*!40000 ALTER TABLE `UNITS` DISABLE KEYS */;
+set autocommit=0;
+INSERT INTO `UNITS` VALUES
+(1,'ALGEBRA',1,'BASIC AND ADVANCED ALGEBRA TOPICS'),
+(2,'GEOMETRY',1,'BASIC AND ADVANCED GEOMETRY TOPICS'),
+(3,'MECHANICS',2,'BASIC MECHANICS TOPICS'),
+(4,'OPTICS',2,'LIGHT AND OPTICS TOPICS'),
+(5,'INORGANIC CHEMISTRY',3,'STUDY OF INORGANIC ELEMENTS'),
+(6,'ORGANIC CHEMISTRY',3,'STUDY OF ORGANIC COMPOUNDS');
+/*!40000 ALTER TABLE `UNITS` ENABLE KEYS */;
+UNLOCK TABLES;
+commit;
+
+--
+-- Final view structure for view `STUDENT_COURSES_UNITS`
+--
+
+/*!50001 DROP VIEW IF EXISTS `STUDENT_COURSES_UNITS`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_uca1400_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `STUDENT_COURSES_UNITS` AS select `S`.`FIRST_NAME` AS `FIRST_NAME`,`S`.`LAST_NAME` AS `LAST_NAME`,group_concat(concat(`U`.`COURSE_NAME`,': ',`U`.`UNITS`) separator '; ') AS `COURSES_AND_UNITS` from (`STUDENTS` `S` join (select `E`.`STUDENT_ID` AS `STUDENT_ID`,`C`.`COURSE_NAME` AS `COURSE_NAME`,group_concat(`U`.`UNIT_NAME` order by `U`.`UNIT_NAME` ASC separator ', ') AS `UNITS` from ((`ENROLLMENTS` `E` join `COURSES` `C` on(`E`.`COURSE_ID` = `C`.`COURSE_ID`)) join `UNITS` `U` on(`C`.`COURSE_ID` = `U`.`COURSE_ID`)) group by `E`.`STUDENT_ID`,`C`.`COURSE_ID`) `U` on(`S`.`STUDENT_ID` = `U`.`STUDENT_ID`)) group by `S`.`STUDENT_ID` */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
+
+-- Dump completed on 2026-02-19 11:08:07
